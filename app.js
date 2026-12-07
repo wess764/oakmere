@@ -42,7 +42,8 @@ $("#app").innerHTML=`
  <div class="items" id="items"></div>
  <div class="d-foot"><div class="sub"><span>Subtotal</span><span id="subtotal">$0</span></div><button class="btn full" data-close>Continue Shopping</button><p class="note">This is a demo storefront. Checkout is not available.</p></div>
 </aside>
-<div class="modal" id="modal" hidden></div>`;
+<div class="modal" id="modal" hidden></div>
+<div class="modal" id="pop" hidden><div class="popcard" role="dialog" aria-modal="true" aria-label="Welcome offer"><button class="close x" data-popclose aria-label="Close">&times;</button><p class="lbl">Welcome Offer</p><h3>10% Off Your First Order</h3><p>Use this code at checkout.</p><div class="code">WELCOME10</div><button class="btn full" data-popclose>Start Shopping</button></div></div>`;
 
 function list(){
  var l=P.filter(function(p){return (cat==="All"||p.category===cat)&&(p.name+" "+p.category).toLowerCase().indexOf(q)>-1});
@@ -77,8 +78,8 @@ function renderCart(){
  $("#subtotal").textContent=money(t);
  save();
 }
-function lock(){document.body.classList.toggle("lock",!$("#modal").hidden||!$("#drawer").hidden)}
-function closeAll(){$("#modal").hidden=true;$("#drawer").hidden=true;$("#overlay").hidden=true;lock()}
+function lock(){document.body.classList.toggle("lock",!$("#modal").hidden||!$("#drawer").hidden||!$("#pop").hidden)}
+function closeAll(){$("#pop").hidden=true;$("#modal").hidden=true;$("#drawer").hidden=true;$("#overlay").hidden=true;lock()}
 function openCart(){$("#modal").hidden=true;$("#drawer").hidden=false;$("#overlay").hidden=false;lock()}
 
 document.addEventListener("input",function(e){
@@ -87,8 +88,8 @@ document.addEventListener("input",function(e){
 });
 document.addEventListener("click",function(e){
  var el=e.target;
- if(el.id==="modal"||el.id==="overlay")return closeAll();
- var t=el.closest("[data-cat],[data-go],[data-open],[data-close],[data-p],[data-heart],[data-add],[data-size],[data-q],[data-rm]");
+ if(el.id==="modal"||el.id==="overlay"||el.id==="pop")return closeAll();
+ var t=el.closest("[data-cat],[data-go],[data-open],[data-close],[data-popclose],[data-p],[data-heart],[data-add],[data-size],[data-q],[data-rm]");
  if(!t)return;
  var d=t.dataset;
  if(d.cat){cat=d.cat;renderGrid();$("#shop").scrollIntoView()}
@@ -96,6 +97,7 @@ document.addEventListener("click",function(e){
  else if(d.go==="shop"){$("#shop").scrollIntoView()}
  else if(d.open){openCart()}
  else if("close" in d){closeAll()}
+ else if("popclose" in d){closeAll()}
  else if(d.heart){fav[d.heart]=!fav[d.heart];t.classList.toggle("on")}
  else if(d.p){cur=byId(d.p);size=cur.sizes.length===1?cur.sizes[0]:null;renderModal();$("#modal").hidden=false;lock()}
  else if(d.size){size=d.size;renderModal()}
@@ -111,4 +113,14 @@ document.addEventListener("click",function(e){
 });
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeAll()});
 renderGrid();renderCart();
+// Welcome-offer popup: identical in both stores, shown ONCE per browser tab session.
+var POPUP_DELAY=15; // seconds after the page loads (change this number to adjust timing)
+function showPop(){
+ var seen=false;try{seen=sessionStorage.getItem("tw-pop")}catch(e){}
+ if(seen)return;
+ if(!$("#modal").hidden||!$("#drawer").hidden){setTimeout(showPop,3000);return}
+ $("#pop").hidden=false;lock();
+ try{sessionStorage.setItem("tw-pop","1")}catch(e){}
+}
+setTimeout(showPop,POPUP_DELAY*1000);
 })();

@@ -90,6 +90,14 @@ button.nm{min-height:30px}
 .ph img,.hero-imgs img,.m-img img,.item img{mix-blend-mode:multiply}
 /* Classic Logo Tee photo shown a bit smaller */
 img[data-n="logo-tee"]{transform:scale(.9)}
+/* Welcome-offer popup (same layout and text in both stores) */
+#pop{z-index:60}
+.popcard{position:relative;background:var(--bg);border-radius:var(--img-r);max-width:420px;width:100%;padding:44px 32px 32px;text-align:center}
+.popcard h3{font-size:clamp(26px,5vw,34px);font-weight:var(--h2-w);text-transform:var(--h2-case);line-height:1.1;margin:6px 0 10px}
+.popcard p{color:var(--muted)}.popcard .lbl{color:var(--accent);font-weight:700}
+.code{margin:18px 0 22px;padding:14px;border:2px dashed var(--ink);border-radius:var(--rb);font-size:22px;font-weight:700;letter-spacing:.12em;color:var(--ink)}
+/* Heritage Crewneck: slightly larger */
+img[data-n="crew-sweatshirt"]{transform:scale(1.05)}
 :root{--bg:#f4f4f4;--ink:#111;--muted:#555;--line:#d6d6d6;--accent:#e4002b;--font:'Poppins','Helvetica Neue',Arial,sans-serif;--fs:16px;--max:1500px;--pad:14px;--img-r:8px;--rb:6px;
 --promo-bg:#ffd600;--promo-ink:#111;--promo-fs:15px;--promo-w:800;--promo-track:.04em;--promo-case:uppercase;--promo-pad:10px 0;
 --hbg:#111;--hink:#fff;--logo-h:40px;--nav-fs:14px;--nav-w:800;--nav-case:uppercase;--nav-track:.03em;
@@ -121,3 +129,4 @@ img[data-n="logo-tee"]{transform:scale(.9)}
 @media(min-width:1400px){.grid{grid-template-columns:repeat(5,1fr)}}
 @media(max-width:1239px){.search{width:150px}}
 @media(max-width:699px){.search{width:110px}.logo{height:34px}}
+.popcard{background:#fff;border:3px solid #111;box-shadow:6px 6px 0 #111}.popcard h3{color:#e4002b;font-style:italic}.code{background:#ffd600;border:2px solid #111}
