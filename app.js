@@ -26,7 +26,7 @@ $("#app").innerHTML=`
 </div></header>
 <section class="hero"><div class="wrap hero-in">
  <div class="hero-copy"><h1>Made for the Weekend</h1><p class="lead">Soft layers, easy fits and everyday staples made for campus days, road trips and everything in between.</p><button class="btn" data-go="shop">Shop the Collection</button></div>
- <div class="hero-imgs">${[P[0],P[5],P[1]].map(function(p){return '<div>'+img(p,p.name)+'</div>'}).join("")}</div>
+ <div class="hero-imgs">${[P[2],P[0],P[5]].map(function(p){return '<div>'+img(p,p.name)+'</div>'}).join("")}</div>
 </div></section>
 <main id="shop" class="wrap"><div class="shop-head"><h2 id="shop-title">Shop All</h2></div>
  <div class="tools2"><span id="shop-count"></span><label class="sortbox"><span>Sort by</span><select id="sort" aria-label="Sort products"><option value="feat">Featured</option><option value="lo">Price: Low to High</option><option value="hi">Price: High to Low</option></select></label></div>

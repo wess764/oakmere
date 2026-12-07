@@ -88,6 +88,8 @@ button.nm{min-height:30px}
 .qa{display:block;width:100%;text-align:center;min-height:44px;margin-top:8px;font-weight:700}
 /* white photo backgrounds blend into the tile colour; delete this line to turn off */
 .ph img,.hero-imgs img,.m-img img,.item img{mix-blend-mode:multiply}
+/* Classic Logo Tee photo shown a bit smaller */
+img[data-n="logo-tee"]{transform:scale(.9)}
 :root{--bg:#f4f4f4;--ink:#111;--muted:#555;--line:#d6d6d6;--accent:#e4002b;--font:'Poppins','Helvetica Neue',Arial,sans-serif;--fs:16px;--max:1500px;--pad:14px;--img-r:8px;--rb:6px;
 --promo-bg:#ffd600;--promo-ink:#111;--promo-fs:15px;--promo-w:800;--promo-track:.04em;--promo-case:uppercase;--promo-pad:10px 0;
 --hbg:#111;--hink:#fff;--logo-h:40px;--nav-fs:14px;--nav-w:800;--nav-case:uppercase;--nav-track:.03em;
